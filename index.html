@@ -32,7 +32,8 @@ header{text-align:center;margin-bottom:26px}
 header img{width:96px;height:96px;object-fit:contain;background:var(--paper);border-radius:50%;padding:10px}
 h1{font-family:'Archivo Black',sans-serif;font-size:28px;margin:14px 0 6px;letter-spacing:.5px}
 header p{margin:0;color:var(--muted);font-size:15px}
-.card{display:flex;gap:14px;align-items:stretch;background:var(--ink);color:var(--paper);text-decoration:none;padding:12px;margin:12px 0}
+.card{position:relative;display:flex;gap:14px;align-items:stretch;background:var(--ink);color:var(--paper);padding:12px;margin:12px 0;scroll-margin-top:16px}
+.card:target{outline:3px solid #c8102e;outline-offset:2px}
 .card:hover{background:#000}
 .th{flex:0 0 96px;width:96px;height:120px;object-fit:cover;display:block;background:#333}
 .tx{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -41,148 +42,167 @@ header p{margin:0;color:var(--muted);font-size:15px}
 .b{font-size:14px;line-height:1.4;margin-top:6px;color:#e6e6e2}
 .n{font-size:12px;color:#9a9a95;margin-top:6px}
 .m{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;font-size:12px;color:#bdbdb8}
-.go{color:var(--paper);font-weight:600;white-space:nowrap}
+.acts{display:flex;gap:12px;align-items:center}
+.go{color:var(--paper);font-weight:600;white-space:nowrap;text-decoration:none}
+.go::after{content:'';position:absolute;inset:0}
+.sh{position:relative;z-index:1;font:600 12px Inter,system-ui,sans-serif;color:var(--paper);background:transparent;border:1px solid #6e6c66;padding:4px 10px;cursor:pointer}
+.sh:hover{border-color:var(--paper)}
+.shp{margin-top:14px;font:600 14px Inter,system-ui,sans-serif;color:var(--paper);background:var(--ink);border:0;padding:9px 18px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:14px;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
 @media (min-width:480px){.th{flex-basis:120px;width:120px;height:150px}.t{font-size:19px}.b{font-size:15px}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px;line-height:1.6}
 footer a{color:var(--ink)}
 </style></head>
 <body><div class="wrap">
 <header><img src="assets/logo.png" alt="kkachi.korea magpie logo">
-<h1>KKACHI.KOREA</h1><p>Korea travel deals for visitors, with the links to get them.</p></header>
-<a class="card" href="https://www.eastwestbanker.com/promos/visa-korea-exclusive-promos" target="_blank" rel="noopener">
+<h1>KKACHI.KOREA</h1><p>Korea travel deals for visitors, with the links to get them.</p>
+<button class="shp sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=linkpage" data-title="kkachi.korea" data-text="Korea travel deals for visitors, with the official links.">Share this page</button></header>
+<div class="card" id="everland">
   <img class="th" src="assets/thumbs/everland.jpg" alt="Cover of our Instagram post on Everland" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Everland</div>
   <div class="b">30% off a 1-day ticket when you pay at the main gate ticket booth with a Visa card issued outside Korea.</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=everland#everland" data-title="Everland" data-text="30% off a 1-day ticket when you pay at the main gate ticket booth with a Visa card issued outside Korea." aria-label="Share Everland">Share</button><a class="go" href="https://www.eastwestbanker.com/promos/visa-korea-exclusive-promos?utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=everland" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="climate">
   <img class="th" src="assets/thumbs/climate.jpg" alt="Cover of our Instagram post on Seoul&#x27;s Climate Card short-term pass" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Seoul&#x27;s Climate Card short-term pass</div>
   <div class="b">unlimited subway, city bus, Ttareungi bike and Hangang Bus rides for 1, 2, 3, 5 or 7 days.</div>
-  <div class="m"><span></span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589738" target="_blank" rel="noopener">
+  <div class="m"><span></span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=climate#climate" data-title="Seoul&#x27;s Climate Card short-term pass" data-text="unlimited subway, city bus, Ttareungi bike and Hangang Bus rides for 1, 2, 3, 5 or 7 days." aria-label="Share Seoul&#x27;s Climate Card short-term pass">Share</button><a class="go" href="https://english.seoul.go.kr/policy/transportation/climate-card/?utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=climate" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="jinyeon">
   <img class="th" src="assets/thumbs/jinyeon.jpg" alt="Cover of our Instagram post on Jinyeon, a Korean traditional music show in Insadong, Seoul" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Jinyeon</div>
   <div class="b">20% off tickets with a VISITKOREA coupon, plus a bokjumeoni (traditional lucky pouch).</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589587" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=jinyeon#jinyeon" data-title="Jinyeon" data-text="20% off tickets with a VISITKOREA coupon, plus a bokjumeoni (traditional lucky pouch)." aria-label="Share Jinyeon">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589738&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=jinyeon" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="painters">
   <img class="th" src="assets/thumbs/painters.jpg" alt="Cover of our Instagram post on The Painters, a live drawing show in Gwanghwamun, Seoul" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">The Painters</div>
   <div class="b">30% off tickets for VISITKOREA members, plus a KRW 5,000 Olive Young gift card and show goods.</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589972" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=painters#painters" data-title="The Painters" data-text="30% off tickets for VISITKOREA members, plus a KRW 5,000 Olive Young gift card and show goods." aria-label="Share The Painters">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589587&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=painters" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="cocory">
   <img class="th" src="assets/thumbs/cocory.jpg" alt="Cover of our Instagram post on Cocory Color" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Cocory Color</div>
   <div class="b">10% off an in-store personal colour analysis in Seoul with a VISITKOREA coupon, plus a free analysis in the Tonepick app.</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589778" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=cocory#cocory" data-title="Cocory Color" data-text="10% off an in-store personal colour analysis in Seoul with a VISITKOREA coupon, plus a free analysis in the Tonepick app." aria-label="Share Cocory Color">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589972&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=cocory" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="catchtable">
   <img class="th" src="assets/thumbs/catchtable.jpg" alt="Cover of our Instagram post on CATCHTABLE" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">CATCHTABLE</div>
   <div class="b">book restaurants in Korea with VISITKOREA perks.</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590079" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=catchtable#catchtable" data-title="CATCHTABLE" data-text="book restaurants in Korea with VISITKOREA perks." aria-label="Share CATCHTABLE">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589778&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=catchtable" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="minikhan">
   <img class="th" src="assets/thumbs/minikhan.jpg" alt="Cover of our Instagram post on Minikhan campervans" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Minikhan campervans</div>
   <div class="b">10% off the rental with a VISITKOREA coupon, plus a welcome pack, free luggage storage and free bedding.</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593470" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=minikhan#minikhan" data-title="Minikhan campervans" data-text="10% off the rental with a VISITKOREA coupon, plus a welcome pack, free luggage storage and free bedding." aria-label="Share Minikhan campervans">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590079&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=minikhan" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="ktourpass">
   <img class="th" src="assets/thumbs/ktourpass.jpg" alt="Cover of our Instagram post on K-Tour Pass, a Busan pilot for foreign visitors. The pass costs KRW 15,000.
 
 Trains" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">K-Tour Pass</div>
   <div class="b">40% off intercity transport to Busan, or KRW 24,000 off a 2–5 day Korail Pass.</div>
-  <div class="m"><span></span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589767" target="_blank" rel="noopener">
+  <div class="m"><span></span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=ktourpass#ktourpass" data-title="K-Tour Pass" data-text="40% off intercity transport to Busan, or KRW 24,000 off a 2–5 day Korail Pass." aria-label="Share K-Tour Pass">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593470&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=ktourpass" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="sono">
   <img class="th" src="assets/thumbs/sono.jpg" alt="Cover of our Instagram post on Sono Hotels &amp; Resorts" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Sono Hotels &amp; Resorts</div>
   <div class="b">a VISITKOREA coupon for 10% off 1 night (up to KRW 20,000) or 20% off 2 nights (up to KRW 40,000).</div>
-  <div class="m"><span></span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593853" target="_blank" rel="noopener">
+  <div class="m"><span></span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=sono#sono" data-title="Sono Hotels &amp; Resorts" data-text="a VISITKOREA coupon for 10% off 1 night (up to KRW 20,000) or 20% off 2 nights (up to KRW 40,000)." aria-label="Share Sono Hotels &amp; Resorts">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589767&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=sono" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="wowpass">
   <img class="th" src="assets/thumbs/wowpass.jpg" alt="Cover of our Instagram post on WOWPASS Go Local" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">WOWPASS Go Local</div>
   <div class="b">KRW 2,000 back each time you pay KRW 10,000 or more with WOWPASS outside Seoul.</div>
-  <div class="m"><span>Until 13 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590018" target="_blank" rel="noopener">
+  <div class="m"><span>Until 13 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=wowpass#wowpass" data-title="WOWPASS Go Local" data-text="KRW 2,000 back each time you pay KRW 10,000 or more with WOWPASS outside Seoul." aria-label="Share WOWPASS Go Local">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593853&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=wowpass" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="seoul-land">
   <img class="th" src="assets/thumbs/seoul-land.jpg" alt="Slide 3 of our theme parks post: Seoul Land" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Seoul Land</div><div class="p">Gwacheon, Gyeonggi</div>
   <div class="b">60% off the 1-day pass. Foreigners only, passport or alien registration card required. Show the coupon at the ticket office, on-site purchase only.</div><div class="n">Slide 3/6 of our theme parks post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589802" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=seoul-land#seoul-land" data-title="Seoul Land" data-text="60% off the 1-day pass. Foreigners only, passport or alien registration card required. Show the coupon at the ticket office, on-site purchase only." aria-label="Share Seoul Land">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590018&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=seoul-land" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="gyeongju-world">
   <img class="th" src="assets/thumbs/gyeongju-world.jpg" alt="Slide 4 of our theme parks post: Gyeongju World" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Gyeongju World</div><div class="p">Gyeongju</div>
   <div class="b">Amusement park 40%, California Beach 60%, Snow Park 50% off. Passport or alien registration card required. Covers you plus up to 3 companions.</div><div class="n">Slide 4/6 of our theme parks post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589855" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=gyeongju-world#gyeongju-world" data-title="Gyeongju World" data-text="Amusement park 40%, California Beach 60%, Snow Park 50% off. Passport or alien registration card required. Covers you plus up to 3 companions." aria-label="Share Gyeongju World">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589802&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=gyeongju-world" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="golden-blue-marina">
   <img class="th" src="assets/thumbs/golden-blue-marina.jpg" alt="Slide 5 of our theme parks post: Golden Blue Marina" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Golden Blue Marina</div><div class="p">Some Sevit, Han River, Seoul</div>
   <div class="b">Private yacht rental 50% off from 9am to 2pm, plus yacht picnic and brunch packages. For VISITKOREA members.</div><div class="n">Slide 5/6 of our theme parks post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589569" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=golden-blue-marina#golden-blue-marina" data-title="Golden Blue Marina" data-text="Private yacht rental 50% off from 9am to 2pm, plus yacht picnic and brunch packages. For VISITKOREA members." aria-label="Share Golden Blue Marina">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589855&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=golden-blue-marina" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="shinsegae-duty-free">
   <img class="th" src="assets/thumbs/shinsegae-duty-free.jpg" alt="Slide 3 of our shopping post: Shinsegae Duty Free" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Shinsegae Duty Free</div><div class="p">Myeongdong, Incheon Airport T1 and T2</div>
   <div class="b">Gold membership with up to 15% off, plus shopping vouchers up to KRW 120,000 depending on spend.</div><div class="n">Slide 3/7 of our shopping post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589559" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=shinsegae-duty-free#shinsegae-duty-free" data-title="Shinsegae Duty Free" data-text="Gold membership with up to 15% off, plus shopping vouchers up to KRW 120,000 depending on spend." aria-label="Share Shinsegae Duty Free">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589569&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=shinsegae-duty-free" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="shinsegae-department-store">
   <img class="th" src="assets/thumbs/shinsegae-department-store.jpg" alt="Slide 4 of our shopping post: Shinsegae Department Store" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Shinsegae Department Store</div><div class="p">Myeongdong, Gangnam, Centum City, Times Square</div>
   <div class="b">2 drink vouchers, cosmetic samples, KRW 10,000 off fashion and beauty, KRW 5,000 off food, up to KRW 20,000 off at Chicor.</div><div class="n">Slide 4/7 of our shopping post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590104" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=shinsegae-department-store#shinsegae-department-store" data-title="Shinsegae Department Store" data-text="2 drink vouchers, cosmetic samples, KRW 10,000 off fashion and beauty, KRW 5,000 off food, up to KRW 20,000 off at Chicor." aria-label="Share Shinsegae Department Store">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589559&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=shinsegae-department-store" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="hyundai-department-store">
   <img class="th" src="assets/thumbs/hyundai-department-store.jpg" alt="Slide 5 of our shopping post: Hyundai Department Store" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Hyundai Department Store</div><div class="p">Apgujeong, COEX, Sinchon, The Hyundai Seoul, Pangyo</div>
   <div class="b">Mask pack set, 5% off coupons on KRW 100,000+ (3 a month), 2 drink coupons a month. H.Point Global and VISITKOREA membership required.</div><div class="n">Slide 5/7 of our shopping post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590144" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=hyundai-department-store#hyundai-department-store" data-title="Hyundai Department Store" data-text="Mask pack set, 5% off coupons on KRW 100,000+ (3 a month), 2 drink coupons a month. H.Point Global and VISITKOREA membership required." aria-label="Share Hyundai Department Store">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590104&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=hyundai-department-store" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="lotte-department-store">
   <img class="th" src="assets/thumbs/lotte-department-store.jpg" alt="Slide 6 of our shopping post: Lotte Department Store" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Lotte Department Store</div><div class="p">30+ stores</div>
   <div class="b">KRW 5,000 gift card when you spend KRW 100,000+ at a single brand. Once per person. Luxury and watch brands excluded.</div><div class="n">Slide 6/7 of our shopping post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589743" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=lotte-department-store#lotte-department-store" data-title="Lotte Department Store" data-text="KRW 5,000 gift card when you spend KRW 100,000+ at a single brand. Once per person. Luxury and watch brands excluded." aria-label="Share Lotte Department Store">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590144&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=lotte-department-store" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="yacht-tale">
   <img class="th" src="assets/thumbs/yacht-tale.jpg" alt="Slide 3 of our VK2026 code post: Yacht Tale" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Yacht Tale</div><div class="p">Busan</div>
   <div class="b">The Bay 101 yacht 10% off, Haeundae River Cruise 20% off. Special tours excluded.</div><div class="n">Slide 3/8 of our VK2026 code post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589688" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=yacht-tale#yacht-tale" data-title="Yacht Tale" data-text="The Bay 101 yacht 10% off, Haeundae River Cruise 20% off. Special tours excluded." aria-label="Share Yacht Tale">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589743&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=yacht-tale" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="rakkojae">
   <img class="th" src="assets/thumbs/rakkojae.jpg" alt="Slide 4 of our VK2026 code post: Rakkojae" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Rakkojae</div><div class="p">Seoul Bukchon, Andong Hahoe</div>
   <div class="b">10% off hanok stays.</div><div class="n">Slide 4/8 of our VK2026 code post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://wehome.me/en/vk" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=rakkojae#rakkojae" data-title="Rakkojae" data-text="10% off hanok stays." aria-label="Share Rakkojae">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589688&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=rakkojae" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="wehome">
   <img class="th" src="assets/thumbs/wehome.jpg" alt="Slide 5 of our VK2026 code post: WeHome" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">WeHome</div>
   <div class="b">10% off homestays, up to KRW 50,000 per booking. Once per person.</div><div class="n">Slide 5/8 of our VK2026 code post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589790" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=wehome#wehome" data-title="WeHome" data-text="10% off homestays, up to KRW 50,000 per booking. Once per person." aria-label="Share WeHome">Share</button><a class="go" href="https://wehome.me/en/vk?utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=wehome" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="shuttle-delivery">
   <img class="th" src="assets/thumbs/shuttle-delivery.jpg" alt="Slide 6 of our VK2026 code post: Shuttle Delivery" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Shuttle Delivery</div>
   <div class="b">KRW 6,000 app credit. My Account &gt; Promotions &gt; VK2026.</div><div class="n">Slide 6/8 of our VK2026 code post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
-<a class="card" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590710" target="_blank" rel="noopener">
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=shuttle-delivery#shuttle-delivery" data-title="Shuttle Delivery" data-text="KRW 6,000 app credit. My Account &gt; Promotions &gt; VK2026." aria-label="Share Shuttle Delivery">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1589790&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=shuttle-delivery" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
+<div class="card" id="hyundai-motorstudio-goyang">
   <img class="th" src="assets/thumbs/hyundai-motorstudio-goyang.jpg" alt="Slide 7 of our VK2026 code post: Hyundai Motorstudio Goyang" loading="lazy" width="240" height="300"><div class="tx">
   <div class="t">Hyundai Motorstudio Goyang</div>
   <div class="b">20% off the exhibition. Foreigners only, passport required.</div><div class="n">Slide 7/8 of our VK2026 code post</div>
-  <div class="m"><span>Until 31 Dec 2026</span><span class="go">Open offer &rarr;</span></div>
-</div></a>
+  <div class="m"><span>Until 31 Dec 2026</span><span class="acts"><button class="sh" type="button" data-url="https://seolkkachi815.github.io/?utm_source=share&amp;utm_medium=social&amp;utm_campaign=hyundai-motorstudio-goyang#hyundai-motorstudio-goyang" data-title="Hyundai Motorstudio Goyang" data-text="20% off the exhibition. Foreigners only, passport required." aria-label="Share Hyundai Motorstudio Goyang">Share</button><a class="go" href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=607&amp;vcontsId=1590710&amp;utm_source=kkachi.korea&amp;utm_medium=referral&amp;utm_campaign=linkpage&amp;utm_content=hyundai-motorstudio-goyang" target="_blank" rel="noopener">Open offer &rarr;</a></span></div>
+</div></div>
 <footer>Offers change. Always check the official page before you go.<br>
 <a href="https://www.instagram.com/kkachi.korea/">@kkachi.korea on Instagram</a></footer>
-</div></body></html>
+</div><div id="toast" role="status"></div>
+<script>
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('.sh'); if (!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const d = {title: b.dataset.title, text: b.dataset.text, url: b.dataset.url};
+  if (navigator.share) { try { await navigator.share(d); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(d.url); toast('Link copied'); }
+  catch (e) { prompt('Copy this link', d.url); }
+});
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); }
+</script></body></html>
